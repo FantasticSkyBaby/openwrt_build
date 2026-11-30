@@ -81,3 +81,12 @@ branch = "main"
 profiles = ["7dr7299-mtk"]
 mode = "nested"
 directories = ["lucky", "luci-app-lucky"]
+
+# IPTV 组播转单播
+[rtp2httpd]
+repository = "https://github.com/stackia/rtp2httpd.git"
+branch = "main"
+profiles = ["7dr7299-mtk"]
+mode = "whole"
+directories = ["openwrt-support/rtp2httpd", "openwrt-support/luci-app-rtp2httpd"]
+remove = ["rtp2httpd", "luci-app-rtp2httpd"]
