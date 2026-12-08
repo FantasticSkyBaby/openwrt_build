@@ -3,16 +3,16 @@ set -euo pipefail
 
 echo "[PRIVATE.sh] profile=${WRT_PROFILE:-unknown}, pwd=$(pwd)" >&2
 
-# 1. 将 Lucky 核心版本和下载地址切换到官网最新 Release（v3.8.1）
+# 1. 将 Lucky 核心版本和下载地址切换到官网最新 Release（v3.10.0beta）
 python3 - <<'PY'
 import glob
 import re
 import sys
 from pathlib import Path
 
-LUCKY_VER = "3.8.1"
+LUCKY_VER = "3.10.0"
 # 如需全功能“万吉”版，将下行的 _lucky 改为 _wanji（并确认官网对应压缩包文件名一致）
-LUCKY_URL = "https://release.66666.host/v$(PKG_VERSION)/$(PKG_VERSION)_lucky"
+LUCKY_URL = "https://release.66666.host/v3.10.0beta/$(PKG_VERSION)_lucky"
 
 targets = (
     glob.glob("package/**/lucky/Makefile", recursive=True)
