@@ -9,7 +9,7 @@ network_tuning = true
 [sources.chasey]
 repository = "https://github.com/chasey-dev/immortalwrt-mt798x-rebase.git"
 branch = "25.12"
-# 厂商无线默认值和 daed / honk 服务处理
+# 厂商无线默认值处理
 vendor_wireless = true
 
 [sources.padavan-7dr7299]

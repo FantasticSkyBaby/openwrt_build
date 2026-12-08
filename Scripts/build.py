@@ -1040,21 +1040,7 @@ def apply_defaults(tree, values, vendor=False, wireless_defaults=None):
         if count != 1:
             raise ValueError("Cannot set root password hash")
         path.write_text(content)
-    if vendor:
-        # Set packaged defaults, not restored UCI state. The init scripts respect
-        # these switches, so a kept-config sysupgrade must not disable services.
-        for relative, options in (
-            ("package/daed/files/daed.config", ("enabled",)),
-            ("package/honk/files/honk.config", ("enabled",)),
-        ):
-            path = tree / relative
-            content = path.read_text()
-            for option in options:
-                pattern = r"(?m)^([ \t]*option[ \t]+" + option + r"[ \t]+)(?:'[^'\n]*'|\"[^\"\n]*\"|\S+)[ \t]*$"
-                content, count = re.subn(pattern, lambda m: m[1] + "'0'", content)
-                if count != 1:
-                    raise ValueError("Service defaults changed upstream: " + relative + " / " + option)
-            path.write_text(content)
+
 
 
 def remove_qmodem(tree):
