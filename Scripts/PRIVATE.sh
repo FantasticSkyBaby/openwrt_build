@@ -38,3 +38,11 @@ for path_str in sorted(set(targets)):
     else:
         print(f"[PRIVATE.sh] {p} 已是 v{LUCKY_VER}，无需更新", file=sys.stderr, flush=True)
 PY
+
+# 2. 使用 rtp2httpd 的 Makefile.versioned（适配单目录复制构建）
+for dir in package/custom/rtp2httpd package/custom/luci-app-rtp2httpd; do
+    if [[ -f "$dir/Makefile.versioned" ]]; then
+        cp -f "$dir/Makefile.versioned" "$dir/Makefile"
+        echo "[PRIVATE.sh] 已将 $dir/Makefile 切换为 Makefile.versioned" >&2
+    fi
+done
