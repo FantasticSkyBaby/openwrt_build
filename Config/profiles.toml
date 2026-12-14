@@ -72,6 +72,7 @@ release_warning = "仅适用于 TP-Link TL-7DR7299 v1。MT76 / MTK 的引导器�
 image_check = "fit-pair"
 display_name = "TP-Link TL-7DR7299 v1 · MTK"
 hostname = "7DR7299-MTK"
+theme = "vantage"
 source = "padavan-7dr7299"
 config = "Config/devices/TPLINK-7DR7299-MTK.config"
 # 上游 target 保留的默认项无配方或不属于该平台；闭源驱动固件由 kmod-mt7992 / mt_hwifi 提供。

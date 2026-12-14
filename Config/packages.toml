@@ -8,6 +8,13 @@ feature = "maofan"
 mode = "whole"
 directories = ["packages/luci-theme-maofan", "packages/luci-app-maofan", "packages/maofan-data", "packages/maofan-stun"]
 
+[vantage]
+repository = "https://github.com/anothaDev/luci-theme-vantage.git"
+branch = "main"
+profiles = ["all"]
+mode = "nested"
+directories = ["luci-theme-vantage", "luci-app-vantage"]
+
 # 扩展软件包
 [viking]
 directories = ["axonhub", "gecoosac", "luci-app-axonhub", "luci-app-diskmanager", "luci-app-gecoosac", "luci-app-homeproxy", "luci-app-upnp", "luci-app-wolultra", "miniupnpd", "sing-box"]
