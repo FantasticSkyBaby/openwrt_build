@@ -2,8 +2,14 @@
 set -euo pipefail
 # GitHub hosted Ubuntu 24.04 only. No remote init scripts or broad disk deletion.
 lock=${1:?build lock required}
-sudo apt-get update
-sudo apt-get install -y --no-install-recommends \
+for src in /etc/apt/sources.list.d/*; do
+  [ -f "$src" ] || continue
+  if grep -q 'packages\.microsoft\.com' "$src" 2>/dev/null; then
+    sudo rm -f "$src"
+  fi
+done
+sudo apt-get -o Acquire::Retries=3 update
+sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends \
   build-essential bison ccache clang cmake curl device-tree-compiler file flex \
   g++-multilib gawk gcc-multilib gettext git help2man jq libelf-dev libfuse-dev \
   libgmp-dev libmpc-dev libmpfr-dev libncurses-dev libssl-dev libtool-bin llvm \
