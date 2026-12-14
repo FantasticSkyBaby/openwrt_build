@@ -79,21 +79,13 @@ config = "Config/devices/TPLINK-7DR7299-MTK.config"
 baseline_ignore = ["kmod-mt7992-firmware", "kmod-crypto-hw-safexcel", "trusted-firmware-a-mt7988-ram-comb"]
 # 上游默认 wpad 与闭源 MTK 无线栈冲突，由厂商无线组件接管。
 remove = ["wpad-openssl"]
-features = ["zh-cn", "autocore-arm", "maofan", "ccache", "ui", "upnp", "bpf", "tunnel"]
+features = ["zh-cn", "autocore-arm", "maofan", "ccache", "ui", "upnp", "tunnel"]
 replace = ["luci-app-passwall", "luci-i18n-passwall-zh-cn", "rtp2httpd", "luci-app-rtp2httpd", "luci-i18n-rtp2httpd-zh-cn"]
 patches = [
   "Scripts/Patches/padavan-7dr7299-fix-ext-hnat-context.patch",
   "Scripts/Patches/padavan-7dr7299-fix-ext-hnat-9998-context.patch",
   "Scripts/Patches/mt-wifi7-ac-num.patch",
 ]
-
-[profiles.7dr7299-mtk.kernel_config]
-path = "target/linux/mediatek/filogic_a73/config-6.6"
-
-[profiles.7dr7299-mtk.kernel_config.options]
-BPF_SYSCALL = "y"
-BPF_JIT = "y"
-NET_SCH_BPF = "y"
 
 # 小米 BE6500
 [profiles.xiaomi-be6500]

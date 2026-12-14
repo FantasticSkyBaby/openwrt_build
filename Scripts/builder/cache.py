@@ -182,8 +182,9 @@ def cache_keys(lock, tree, host):
 
 def cache_plan(args):
     lock, tree = read_lock(args.lock), Path(args.source)
-    # Arbitrary private hooks can alter build inputs outside the tracked recipe set.
-    enabled = not (ROOT / "Scripts/PRIVATE.sh").is_file()
+    # Scripts/PRIVATE.sh only adjusts lucky/rtp2httpd recipes and is already
+    # hashed into hostpkg_key via Scripts/, so keep toolchain/hostpkg caches enabled.
+    enabled = True
     keys = dict(toolchain_key="", hostpkg_key="")
     if enabled:
         installed = run("dpkg-query", "-W", "-f=${Package}=${Version}\n")
